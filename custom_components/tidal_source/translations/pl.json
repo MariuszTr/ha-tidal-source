@@ -1,0 +1,395 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj konto Tidal",
+        "description": "Podaj nazwę profilu (np. Twoje imię), pod jaką to konto będzie widoczne w zakładce Media.",
+        "data": {
+          "account_name": "Nazwa konta / użytkownika"
+        }
+      },
+      "auth": {
+        "title": "Autoryzacja konta: {account_name}",
+        "description": "1. Otwórz ten link w przeglądarce: **[Autoryzuj w Tidal]({auth_url})** (kod: `{user_code}`).\n2. Zaloguj się na odpowiednie konto Tidal i zatwierdź dostęp.\n3. Po wyświetleniu komunikatu o sukcesie na stronie Tidala wróć tutaj i kliknij **Zatwierdź**."
+      }
+    },
+    "error": {
+      "auth_not_completed": "Autoryzacja nie została jeszcze zakończona na stronie Tidala. Kliknij w link powyżej, zaloguj się i spróbuj ponownie."
+    },
+    "abort": {
+      "already_configured": "To konto Tidal jest już dodane w Home Assistancie."
+    }
+  },
+  "services": {
+    "toggle_favorite": {
+      "name": "Przełącz ulubiony",
+      "description": "Dodaje lub usuwa aktualny utwór z Ulubionych Tidal.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        }
+      }
+    },
+    "add_favorite": {
+      "name": "Dodaj do Ulubionych",
+      "description": "Dodaje aktualny utwór do Ulubionych Tidal.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        }
+      }
+    },
+    "remove_favorite": {
+      "name": "Usuń z Ulubionych",
+      "description": "Usuwa aktualny utwór z Ulubionych Tidal.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        }
+      }
+    },
+    "resume": {
+      "name": "Wznów kolejkę",
+      "description": "Wznawia ostatnią kolejkę Tidal od zatrzymanego utworu.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "seek_position": {
+          "name": "Pozycja (s)",
+          "description": "Opcjonalnie. Miejsce w utworze w sekundach."
+        }
+      }
+    },
+    "transfer_playback": {
+      "name": "Przenieś odtwarzanie",
+      "description": "Przenosi odtwarzanie Tidal z jednego głośnika na drugi.",
+      "fields": {
+        "source_entity_id": {
+          "name": "Odtwarzacz źródłowy",
+          "description": "Głośnik, z którego przenieść odtwarzanie."
+        },
+        "target_entity_id": {
+          "name": "Odtwarzacz docelowy",
+          "description": "Głośnik, na który przenieść odtwarzanie."
+        },
+        "seek_position": {
+          "name": "Pozycja (s)",
+          "description": "Opcjonalnie. Miejsce w utworze w sekundach."
+        },
+        "stop_source": {
+          "name": "Zatrzymaj źródło",
+          "description": "Zatrzymaj odtwarzanie na głośniku źródłowym."
+        }
+      }
+    },
+    "select_account": {
+      "name": "Wybierz profil Tidal",
+      "description": "Przełącza profil Tidal używany dla odtwarzacza.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "account": {
+          "name": "Konto",
+          "description": "Nazwa konta lub Entry ID."
+        }
+      }
+    },
+    "add_to_queue": {
+      "name": "Dodaj utwór do kolejki",
+      "description": "Dodaje utwór jako następny lub na koniec kolejki.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "track_id": {
+          "name": "ID utworu",
+          "description": "ID utworu w Tidal."
+        },
+        "play_next": {
+          "name": "Zagraj jako następny",
+          "description": "Wstaw po bieżącym utworze zamiast na końcu."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        }
+      }
+    },
+    "remove_from_queue": {
+      "name": "Usuń utwór z kolejki",
+      "description": "Usuwa utwór ze wskazanej pozycji.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "index": {
+          "name": "Pozycja w kolejce",
+          "description": "Pozycja w kolejce, liczona od 0."
+        }
+      }
+    },
+    "move_queue_item": {
+      "name": "Przesuń utwór w kolejce",
+      "description": "Zmienia pozycję utworu w kolejce.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "from_index": {
+          "name": "Z pozycji",
+          "description": "Obecna pozycja, liczona od 0."
+        },
+        "to_index": {
+          "name": "Na pozycję",
+          "description": "Docelowa pozycja, liczona od 0."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Wyczyść kolejkę",
+      "description": "Czyści bieżącą i zapisaną kolejkę oraz zatrzymuje odtwarzanie.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        }
+      }
+    },
+    "save_queue_as_playlist": {
+      "name": "Zapisz kolejkę jako playlistę",
+      "description": "Tworzy playlistę Tidal z bieżącej kolejki.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "playlist_name": {
+          "name": "Nazwa playlisty",
+          "description": "Nazwa nowej playlisty."
+        },
+        "playlist_description": {
+          "name": "Opis playlisty",
+          "description": "Opcjonalnie."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        }
+      }
+    },
+    "library_favorite": {
+      "name": "Zarządzaj Ulubionymi",
+      "description": "Dodaje, usuwa lub przełącza ulubiony utwór, album, playlistę lub wykonawcę.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Opcjonalnie. Służy do wyboru konta i bieżącego utworu."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        },
+        "item_type": {
+          "name": "Typ elementu",
+          "description": "Rodzaj elementu."
+        },
+        "item_id": {
+          "name": "ID elementu",
+          "description": "ID elementu w Tidal."
+        },
+        "action": {
+          "name": "Akcja",
+          "description": "Co zrobić z elementem."
+        }
+      }
+    },
+    "add_to_playlist": {
+      "name": "Dodaj utwór do playlisty",
+      "description": "Dodaje utwór do istniejącej lub nowej playlisty.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Opcjonalnie. Służy do wyboru konta i bieżącego utworu."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        },
+        "track_id": {
+          "name": "ID utworu",
+          "description": "Opcjonalnie. Domyślnie aktualnie grany utwór."
+        },
+        "playlist_id": {
+          "name": "ID istniejącej playlisty",
+          "description": "Podaj to albo nazwę nowej playlisty."
+        },
+        "new_playlist_name": {
+          "name": "Nazwa nowej playlisty",
+          "description": "Wypełnij, aby utworzyć nową playlistę."
+        },
+        "new_playlist_description": {
+          "name": "Opis nowej playlisty",
+          "description": "Opcjonalnie."
+        }
+      }
+    },
+    "remove_from_playlist": {
+      "name": "Usuń utwór z playlisty",
+      "description": "Usuwa utwór z Twojej playlisty.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Opcjonalnie. Służy do wyboru konta i bieżącego utworu."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        },
+        "playlist_id": {
+          "name": "ID playlisty",
+          "description": "ID playlisty w Tidal."
+        },
+        "track_id": {
+          "name": "ID utworu",
+          "description": "ID utworu w Tidal."
+        }
+      }
+    },
+    "delete_playlist": {
+      "name": "Usuń playlistę",
+      "description": "Bezpowrotnie usuwa Twoją playlistę z Tidal.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Opcjonalnie. Służy do wyboru konta i bieżącego utworu."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        },
+        "playlist_id": {
+          "name": "ID playlisty",
+          "description": "ID playlisty w Tidal."
+        }
+      }
+    },
+    "play_search": {
+      "name": "Wyszukaj i odtwórz",
+      "description": "Wyszukuje frazę w Tidal i odtwarza wynik.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        },
+        "query": {
+          "name": "Szukana fraza",
+          "description": "Tekst do wyszukania."
+        },
+        "search_type": {
+          "name": "Typ wyniku",
+          "description": "Czego szukać."
+        },
+        "account": {
+          "name": "Konto Tidal",
+          "description": "Opcjonalnie. Nazwa konta lub Entry ID."
+        }
+      }
+    },
+    "debug_cast_status": {
+      "name": "Diagnostyka statusu Cast",
+      "description": "Zwraca surowy status odbiornika Cast.",
+      "fields": {
+        "entity_id": {
+          "name": "Odtwarzacz",
+          "description": "Odtwarzacz, którego dotyczy akcja."
+        }
+      }
+    }
+  },
+  "selector": {
+    "item_type": {
+      "options": {
+        "track": "Utwór",
+        "album": "Album",
+        "playlist": "Playlista",
+        "artist": "Wykonawca"
+      }
+    },
+    "action": {
+      "options": {
+        "toggle": "Przełącz",
+        "add": "Dodaj",
+        "remove": "Usuń"
+      }
+    }
+  },
+  "exceptions": {
+    "no_accounts": {
+      "message": "Brak skonfigurowanych kont Tidal."
+    },
+    "auth_expired": {
+      "message": "Autoryzacja konta Tidal {name} wygasła."
+    },
+    "connection_error": {
+      "message": "Błąd połączenia z Tidal: {error}"
+    },
+    "source_no_session": {
+      "message": "Źródłowy odtwarzacz nie ma sesji Tidal."
+    },
+    "nothing_to_transfer": {
+      "message": "Brak aktywnej kolejki Tidal do przeniesienia."
+    },
+    "account_not_found": {
+      "message": "Nie znaleziono konta Tidal: {account}"
+    },
+    "account_missing": {
+      "message": "Konto Tidal nie istnieje."
+    },
+    "nothing_to_resume": {
+      "message": "Brak zapisanej kolejki Tidal do wznowienia."
+    },
+    "invalid_identifier": {
+      "message": "Nieprawidłowy identyfikator Tidal: {identifier}"
+    },
+    "nothing_to_play": {
+      "message": "Brak utworów do odtworzenia."
+    },
+    "index_out_of_range": {
+      "message": "Pozycja {index} jest poza zakresem kolejki Tidal."
+    },
+    "players_not_found": {
+      "message": "Nie znaleziono źródłowego lub docelowego odtwarzacza."
+    },
+    "no_track_id": {
+      "message": "Brak ID utworu do dodania."
+    },
+    "playlist_target_required": {
+      "message": "Podaj playlist_id lub new_playlist_name, aby dodać utwór."
+    },
+    "no_results": {
+      "message": "Brak wyników w Tidal dla zapytania: {query}"
+    },
+    "missing_identifier": {
+      "message": "Brak identyfikatora zasobu Tidal."
+    },
+    "unsupported_type": {
+      "message": "Nie można odtworzyć zasobu typu: {item_type}"
+    },
+    "stream_error": {
+      "message": "Błąd pobierania strumienia z Tidal: {error}"
+    },
+    "unknown_section": {
+      "message": "Nieznana sekcja: {section}"
+    }
+  }
+}

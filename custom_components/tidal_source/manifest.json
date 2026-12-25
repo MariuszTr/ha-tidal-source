@@ -1,0 +1,25 @@
+{
+  "domain": "tidal_source",
+  "name": "Tidal Native Media Source",
+  "categories": [
+    "media_entertainment.music_radio_services"
+  ],
+  "codeowners": [
+    "@MariuszTr"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "cloud"
+  ],
+  "dependencies": [
+    "media_source"
+  ],
+  "documentation": "https://github.com/MariuszTr/ha-tidal-source",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/MariuszTr/ha-tidal-source/issues",
+  "requirements": [
+    "tidalapi>=0.8.0"
+  ],
+  "version": "1.1.0"
+}

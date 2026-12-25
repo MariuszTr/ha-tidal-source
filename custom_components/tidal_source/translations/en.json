@@ -1,0 +1,395 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Tidal account",
+        "description": "Enter a profile name (e.g. your own). The account will appear under this name in the Media tab.",
+        "data": {
+          "account_name": "Account / user name"
+        }
+      },
+      "auth": {
+        "title": "Authorize account: {account_name}",
+        "description": "1. Open this link in your browser: **[Authorize in Tidal]({auth_url})** (code: `{user_code}`).\n2. Sign in to the right Tidal account and approve access.\n3. When Tidal confirms success, come back here and click **Submit**."
+      }
+    },
+    "error": {
+      "auth_not_completed": "Authorization has not been completed on the Tidal page yet. Open the link above, sign in and try again."
+    },
+    "abort": {
+      "already_configured": "This Tidal account is already added to Home Assistant."
+    }
+  },
+  "services": {
+    "toggle_favorite": {
+      "name": "Toggle favorite",
+      "description": "Adds or removes the current track from your Tidal favorites.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        }
+      }
+    },
+    "add_favorite": {
+      "name": "Add to favorites",
+      "description": "Adds the current track to your Tidal favorites.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        }
+      }
+    },
+    "remove_favorite": {
+      "name": "Remove from favorites",
+      "description": "Removes the current track from your Tidal favorites.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume queue",
+      "description": "Resumes the last Tidal queue from the track it stopped at.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "seek_position": {
+          "name": "Position (s)",
+          "description": "Optional. Start position in the track, in seconds."
+        }
+      }
+    },
+    "transfer_playback": {
+      "name": "Transfer playback",
+      "description": "Moves Tidal playback from one speaker to another.",
+      "fields": {
+        "source_entity_id": {
+          "name": "Source player",
+          "description": "Player to take the playback from."
+        },
+        "target_entity_id": {
+          "name": "Target player",
+          "description": "Player to move the playback to."
+        },
+        "seek_position": {
+          "name": "Position (s)",
+          "description": "Optional. Start position in the track, in seconds."
+        },
+        "stop_source": {
+          "name": "Stop source",
+          "description": "Stop playback on the source player."
+        }
+      }
+    },
+    "select_account": {
+      "name": "Select Tidal profile",
+      "description": "Changes the Tidal profile used for a player.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "account": {
+          "name": "Account",
+          "description": "Account name or entry ID."
+        }
+      }
+    },
+    "add_to_queue": {
+      "name": "Add track to queue",
+      "description": "Adds a track next or at the end of the queue.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "track_id": {
+          "name": "Track ID",
+          "description": "Tidal track ID."
+        },
+        "play_next": {
+          "name": "Play next",
+          "description": "Insert after the current track instead of at the end."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        }
+      }
+    },
+    "remove_from_queue": {
+      "name": "Remove track from queue",
+      "description": "Removes the track at the given position.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "index": {
+          "name": "Queue position",
+          "description": "Position in the queue, counted from 0."
+        }
+      }
+    },
+    "move_queue_item": {
+      "name": "Move track in queue",
+      "description": "Changes the position of a track in the queue.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "from_index": {
+          "name": "From position",
+          "description": "Current position, counted from 0."
+        },
+        "to_index": {
+          "name": "To position",
+          "description": "Target position, counted from 0."
+        }
+      }
+    },
+    "clear_queue": {
+      "name": "Clear queue",
+      "description": "Clears the current and saved queue and stops playback.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        }
+      }
+    },
+    "save_queue_as_playlist": {
+      "name": "Save queue as playlist",
+      "description": "Creates a Tidal playlist from the current queue.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "playlist_name": {
+          "name": "Playlist name",
+          "description": "Name of the new playlist."
+        },
+        "playlist_description": {
+          "name": "Playlist description",
+          "description": "Optional."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        }
+      }
+    },
+    "library_favorite": {
+      "name": "Manage library favorites",
+      "description": "Adds, removes or toggles a favorite track, album, playlist or artist.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "Optional. Used to pick the account and the current track."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        },
+        "item_type": {
+          "name": "Item type",
+          "description": "Kind of item."
+        },
+        "item_id": {
+          "name": "Item ID",
+          "description": "Tidal ID of the item."
+        },
+        "action": {
+          "name": "Action",
+          "description": "What to do with the item."
+        }
+      }
+    },
+    "add_to_playlist": {
+      "name": "Add track to playlist",
+      "description": "Adds a track to an existing or new playlist.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "Optional. Used to pick the account and the current track."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        },
+        "track_id": {
+          "name": "Track ID",
+          "description": "Optional. Defaults to the track now playing."
+        },
+        "playlist_id": {
+          "name": "Existing playlist ID",
+          "description": "Provide this or a new playlist name."
+        },
+        "new_playlist_name": {
+          "name": "New playlist name",
+          "description": "Fill in to create a new playlist."
+        },
+        "new_playlist_description": {
+          "name": "New playlist description",
+          "description": "Optional."
+        }
+      }
+    },
+    "remove_from_playlist": {
+      "name": "Remove track from playlist",
+      "description": "Removes a track from your own playlist.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "Optional. Used to pick the account and the current track."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        },
+        "playlist_id": {
+          "name": "Playlist ID",
+          "description": "Tidal playlist ID."
+        },
+        "track_id": {
+          "name": "Track ID",
+          "description": "Tidal track ID."
+        }
+      }
+    },
+    "delete_playlist": {
+      "name": "Delete playlist",
+      "description": "Permanently deletes your own playlist from Tidal.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "Optional. Used to pick the account and the current track."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        },
+        "playlist_id": {
+          "name": "Playlist ID",
+          "description": "Tidal playlist ID."
+        }
+      }
+    },
+    "play_search": {
+      "name": "Search and play",
+      "description": "Searches Tidal and plays the result.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        },
+        "query": {
+          "name": "Search query",
+          "description": "Text to search for."
+        },
+        "search_type": {
+          "name": "Result type",
+          "description": "What to look for."
+        },
+        "account": {
+          "name": "Tidal account",
+          "description": "Optional. Account name or entry ID."
+        }
+      }
+    },
+    "debug_cast_status": {
+      "name": "Cast status diagnostics",
+      "description": "Returns the raw status of the Cast receiver.",
+      "fields": {
+        "entity_id": {
+          "name": "Media player",
+          "description": "The player to act on."
+        }
+      }
+    }
+  },
+  "selector": {
+    "item_type": {
+      "options": {
+        "track": "Track",
+        "album": "Album",
+        "playlist": "Playlist",
+        "artist": "Artist"
+      }
+    },
+    "action": {
+      "options": {
+        "toggle": "Toggle",
+        "add": "Add",
+        "remove": "Remove"
+      }
+    }
+  },
+  "exceptions": {
+    "no_accounts": {
+      "message": "No Tidal accounts are configured."
+    },
+    "auth_expired": {
+      "message": "Authorization for Tidal account {name} has expired."
+    },
+    "connection_error": {
+      "message": "Could not connect to Tidal: {error}"
+    },
+    "source_no_session": {
+      "message": "The source player has no Tidal session."
+    },
+    "nothing_to_transfer": {
+      "message": "There is no active Tidal queue to transfer."
+    },
+    "account_not_found": {
+      "message": "Tidal account not found: {account}"
+    },
+    "account_missing": {
+      "message": "This Tidal account does not exist."
+    },
+    "nothing_to_resume": {
+      "message": "There is no saved Tidal queue to resume."
+    },
+    "invalid_identifier": {
+      "message": "Invalid Tidal identifier: {identifier}"
+    },
+    "nothing_to_play": {
+      "message": "There are no tracks to play."
+    },
+    "index_out_of_range": {
+      "message": "Position {index} is outside the Tidal queue."
+    },
+    "players_not_found": {
+      "message": "Source or target player not found."
+    },
+    "no_track_id": {
+      "message": "No track ID to add."
+    },
+    "playlist_target_required": {
+      "message": "Provide playlist_id or new_playlist_name to add the track."
+    },
+    "no_results": {
+      "message": "No Tidal results for: {query}"
+    },
+    "missing_identifier": {
+      "message": "Missing Tidal media identifier."
+    },
+    "unsupported_type": {
+      "message": "Cannot play items of type: {item_type}"
+    },
+    "stream_error": {
+      "message": "Could not get the stream from Tidal: {error}"
+    },
+    "unknown_section": {
+      "message": "Unknown section: {section}"
+    }
+  }
+}

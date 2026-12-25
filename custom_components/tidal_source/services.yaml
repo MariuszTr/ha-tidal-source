@@ -1,0 +1,292 @@
+toggle_favorite:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+
+add_favorite:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+
+remove_favorite:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+
+resume:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    seek_position:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 7200
+          mode: box
+
+transfer_playback:
+  fields:
+    source_entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    target_entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    seek_position:
+      required: false
+      selector:
+        number:
+          min: 0
+          max: 7200
+          mode: box
+    stop_source:
+      default: true
+      selector:
+        boolean:
+
+select_account:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    account:
+      required: true
+      selector:
+        text:
+
+add_to_queue:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    track_id:
+      required: true
+      selector:
+        text:
+    play_next:
+      default: false
+      selector:
+        boolean:
+    account:
+      required: false
+      selector:
+        text:
+
+remove_from_queue:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    index:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000
+          mode: box
+
+move_queue_item:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    from_index:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000
+          mode: box
+    to_index:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 1000
+          mode: box
+
+clear_queue:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+
+save_queue_as_playlist:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    playlist_name:
+      required: true
+      selector:
+        text:
+    playlist_description:
+      required: false
+      selector:
+        text:
+    account:
+      required: false
+      selector:
+        text:
+
+library_favorite:
+  fields:
+    entity_id:
+      required: false
+      selector:
+        entity:
+          domain: media_player
+    account:
+      required: false
+      selector:
+        text:
+    item_type:
+      required: true
+      selector:
+        select:
+          translation_key: item_type
+          options:
+            - "track"
+            - "album"
+            - "playlist"
+            - "artist"
+    item_id:
+      required: true
+      selector:
+        text:
+    action:
+      default: "toggle"
+      selector:
+        select:
+          translation_key: action
+          options:
+            - "toggle"
+            - "add"
+            - "remove"
+
+add_to_playlist:
+  fields:
+    entity_id:
+      required: false
+      selector:
+        entity:
+          domain: media_player
+    account:
+      required: false
+      selector:
+        text:
+    track_id:
+      required: false
+      selector:
+        text:
+    playlist_id:
+      required: false
+      selector:
+        text:
+    new_playlist_name:
+      required: false
+      selector:
+        text:
+    new_playlist_description:
+      required: false
+      selector:
+        text:
+
+remove_from_playlist:
+  fields:
+    entity_id:
+      required: false
+      selector:
+        entity:
+          domain: media_player
+    account:
+      required: false
+      selector:
+        text:
+    playlist_id:
+      required: true
+      selector:
+        text:
+    track_id:
+      required: true
+      selector:
+        text:
+
+delete_playlist:
+  fields:
+    entity_id:
+      required: false
+      selector:
+        entity:
+          domain: media_player
+    account:
+      required: false
+      selector:
+        text:
+    playlist_id:
+      required: true
+      selector:
+        text:
+
+play_search:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    query:
+      required: true
+      selector:
+        text:
+    search_type:
+      default: "track"
+      selector:
+        select:
+          translation_key: item_type
+          options:
+            - "track"
+            - "album"
+            - "playlist"
+            - "artist"
+    account:
+      required: false
+      selector:
+        text:
+
+debug_cast_status:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: media_player
